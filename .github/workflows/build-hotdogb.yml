@@ -21,6 +21,11 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 360
     steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate recovery artifact preflight tooling
+        run: python3 -m unittest discover -s tests -p "test_*.py" -v
+
       - name: Free disk space (a TWRP tree build needs tens of GB)
         run: |
           df -h /
@@ -73,17 +78,25 @@ jobs:
           lunch twrp_hotdogb-eng
           mka recoveryimage -j"$(nproc)"
 
-      - name: Collect artifact
+      - name: Verify and collect recovery image (fail closed)
         run: |
+          set -euo pipefail
+          image=/mnt/twrp/out/target/product/hotdogb/recovery.img
+          test -s "$image" || { echo "ERROR: recovery.img missing or empty"; exit 1; }
           mkdir -p "$GITHUB_WORKSPACE/artifact"
-          cp /mnt/twrp/out/target/product/hotdogb/recovery.img "$GITHUB_WORKSPACE/artifact/recovery-hotdogb-EXPERIMENTAL-UNTESTED.img" || true
-          cp /mnt/twrp/out/target/product/hotdogb/boot.img "$GITHUB_WORKSPACE/artifact/" 2>/dev/null || true
-          (cd artifact && sha256sum * > SHA256SUMS.txt || true)
-          printf 'EXPERIMENTAL. NOT TESTED ON A DEVICE. May brick your phone. Use fastboot boot first.\n' > artifact/WARNING.txt
+          cp "$image" "$GITHUB_WORKSPACE/artifact/recovery-hotdogb-EXPERIMENTAL-UNTESTED.img"
+          python3 "$GITHUB_WORKSPACE/scripts/verify_recovery_artifact.py" \
+            "$GITHUB_WORKSPACE/artifact/recovery-hotdogb-EXPERIMENTAL-UNTESTED.img" \
+            --report "$GITHUB_WORKSPACE/artifact/STRUCTURE.json"
+          if test -s /mnt/twrp/out/target/product/hotdogb/boot.img; then
+            cp /mnt/twrp/out/target/product/hotdogb/boot.img "$GITHUB_WORKSPACE/artifact/"
+          fi
+          (cd "$GITHUB_WORKSPACE/artifact" && sha256sum *.img > SHA256SUMS.txt)
+          printf 'EXPERIMENTAL. BUILT, NOT DEVICE TESTED. Do not flash until the exact phone variant, partitions, firmware, recovery method and backup path are verified.\n' > "$GITHUB_WORKSPACE/artifact/WARNING.txt"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: recovery-hotdogb-experimental-untested
           path: artifact/
-          if-no-files-found: warn
+          if-no-files-found: error

@@ -1,0 +1,18 @@
+name: Recovery artifact preflight tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python structural validation tests
+        run: python3 -m unittest discover -s tests -p "test_*.py" -v
