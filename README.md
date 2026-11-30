@@ -21,7 +21,7 @@
 
 A TWRP-based custom Android recovery by Victorious93, focused on safe flashing, rollback, flash lists, NetHunter-friendly updates and backups to a PC or Raspberry Pi.
 
-> **Status: experimental, planning and scaffolding only.** No working build exists yet and nothing has been tested on a device. A CI workflow skeleton for a OnePlus 7T build exists but is untested. No build will be described as booting until it has been tested on that device.
+> **Status: experimental; image built, NOT device tested.** [GitHub Actions build #45527914939](https://github.com/Victorious93/VictorRecovery/actions/runs/45527914939) produced a structurally recognized 79,450,112-byte OnePlus 7T recovery image on 25 November 2026. The image has **not** been booted or tested on a phone; decrypt, flash, restore and rollback capabilities remain unverified. Successful CI does not establish release readiness.
 
 ## ⚠️ Warnings: read before you use any build
 
@@ -43,7 +43,7 @@ A TWRP-based custom Android recovery by Victorious93, focused on safe flashing, 
 - [android_bootable_recovery](https://github.com/Victorious93/android_bootable_recovery): fork of TeamWin's recovery
 
 ## Docs
-- [Plan](PLAN.md) · [Research](docs/RESEARCH.md) · [Comparison](docs/COMPARISON.md) · [Devices](docs/DEVICES.md) · [Design](docs/DESIGN.md) · [Companion app](docs/COMPANION.md)
+- [Plan](PLAN.md) · [Research](docs/RESEARCH.md) · [Comparison](docs/COMPARISON.md) · [Devices](docs/DEVICES.md) · [Design](docs/DESIGN.md) · [Companion app](docs/COMPANION.md) · **[VictoriousOS integration and preflight](docs/VICTORIOUSOS_INTEGRATION.md)**
 
 ## Credits
 - **TeamWin Recovery Project (TWRP)**: the base of VictorRecovery. https://github.com/TeamWin and https://github.com/minimal-manifest-twrp
