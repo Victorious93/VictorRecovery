@@ -1,5 +1,5 @@
 # EXPERIMENTAL / UNTESTED: skeleton for a TWRP minimal-manifest build for the OnePlus 7T (hotdogb).
-# It has never been run to completion. A successful build does NOT mean the image boots.
+# A 2026-11-25 run produced an experimental image. CI success does NOT mean it boots.
 # Nothing built here has been tested on a device. Flashing can brick your phone.
 name: build-hotdogb (experimental, untested)
 
@@ -20,11 +20,17 @@ jobs:
   build:
     runs-on: ubuntu-22.04
     timeout-minutes: 360
+    env:
+      VR_MANIFEST_BRANCH: ${{ inputs.manifest_branch }}
+      VR_DEVICE_TREE_BRANCH: ${{ inputs.device_tree_branch }}
     steps:
       - uses: actions/checkout@v4
 
       - name: Validate recovery artifact preflight tooling
         run: python3 -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Validate manual source branches before syncing
+        run: python3 scripts/recovery_build_metadata.py validate "$VR_MANIFEST_BRANCH" "$VR_DEVICE_TREE_BRANCH"
 
       - name: Free disk space (a TWRP tree build needs tens of GB)
         run: |
@@ -58,13 +64,13 @@ jobs:
           git config --global user.email "ci@users.noreply.github.com"
           sudo mkdir -p /mnt/twrp && sudo chown "$USER" /mnt/twrp
           cd /mnt/twrp
-          repo init --depth=1 -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b "${{ inputs.manifest_branch }}"
+          repo init --depth=1 -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b "$VR_MANIFEST_BRANCH"
           mkdir -p .repo/local_manifests
           cat > .repo/local_manifests/hotdogb.xml <<XML
           <?xml version="1.0" encoding="UTF-8"?>
           <manifest>
             <remote name="victor" fetch="https://github.com/Victorious93" />
-            <project name="android_device_oneplus_hotdogb_victorrecovery" path="device/oneplus/hotdogb" remote="victor" revision="${{ inputs.device_tree_branch }}" />
+            <project name="android_device_oneplus_hotdogb_victorrecovery" path="device/oneplus/hotdogb" remote="victor" revision="$VR_DEVICE_TREE_BRANCH" />
           </manifest>
           XML
           repo sync -c -j4 --force-sync --no-clone-bundle --no-tags
@@ -91,6 +97,13 @@ jobs:
           if test -s /mnt/twrp/out/target/product/hotdogb/boot.img; then
             cp /mnt/twrp/out/target/product/hotdogb/boot.img "$GITHUB_WORKSPACE/artifact/"
           fi
+          export VR_MANIFEST_REV
+          export VR_DEVICE_TREE_REV
+          VR_MANIFEST_REV="$(git -C /mnt/twrp/.repo/manifests rev-parse HEAD)"
+          VR_DEVICE_TREE_REV="$(git -C /mnt/twrp/device/oneplus/hotdogb rev-parse HEAD)"
+          python3 "$GITHUB_WORKSPACE/scripts/recovery_build_metadata.py" record \
+            "$GITHUB_WORKSPACE/artifact/STRUCTURE.json" \
+            "$GITHUB_WORKSPACE/artifact/BUILD-PROVENANCE.json"
           (cd "$GITHUB_WORKSPACE/artifact" && sha256sum *.img > SHA256SUMS.txt)
           printf 'EXPERIMENTAL. BUILT, NOT DEVICE TESTED. Do not flash until the exact phone variant, partitions, firmware, recovery method and backup path are verified.\n' > "$GITHUB_WORKSPACE/artifact/WARNING.txt"
 

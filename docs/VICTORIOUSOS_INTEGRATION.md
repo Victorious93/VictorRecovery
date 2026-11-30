@@ -10,6 +10,19 @@
 - This verifies structural packaging and a self-consistent checksum **only**. No trusted release signature, device boot, decryption, backup/restore, OTA, recovery partition layout or rollback is verified.
 - [VictoriousOS](https://github.com/Victorious93/VictoriousOS) has source-level ROM scaffolding for the same `hotdogb` codename, targeting LineageOS 24.0. It has not yet built or booted a complete ROM image.
 
+## Experimental build provenance (future manual runs)
+
+The manual GitHub Actions recovery build now validates its selected TWRP manifest
+and device-tree branch names before syncing sources. Each subsequent build
+artifact includes BUILD-PROVENANCE.json with the exact synchronized manifest,
+device-tree and VictorRecovery repository commit SHAs, Actions run ID, image
+digest, and explicit false status for boot testing, compatibility and flashing.
+
+This is **CI-generated traceability, not cryptographic source attestation or
+a signed release**. The older 25 November artifact predates this provenance
+format and remains untested. The amended manual build workflow itself still
+requires a successful rerun before these outputs are claimed as produced.
+
 ## Integration boundaries
 
 1. **VictorRecovery** owns offline restore, backups, optional TWRP flash operations and future rescue diagnostics. It should continue to work independently of VictoriousOS.
