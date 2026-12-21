@@ -36,7 +36,7 @@ recovery image.
 
 ## Where to start
 
-PLAN.md "Open questions for Don" lists choices that still need the owner (runner, licence, ROM base and others).
+PLAN.md "Open questions for Victorious" lists choices that still need the owner (runner, licence, ROM base and others).
 Check which are answered in "Decisions recorded" before acting on any of them.
 
 ---

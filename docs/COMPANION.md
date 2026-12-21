@@ -1,6 +1,6 @@
 # VictorRecovery Companion — App design
 
-Proposed package id: `com.victorious.recovery` (awaiting Don's yes). Icon: `branding/companion_icon_official.jpg` (approved by Don, Nov 16 2026). Labels: [Certain]/[Likely]/[Guessing]; [plan] = design decision. Nothing built yet.
+Proposed package id: `com.victorious.recovery` (awaiting Victorious's yes). Icon: `branding/companion_icon_official.jpg` (approved by Victorious, Nov 16 2026). Labels: [Certain]/[Likely]/[Guessing]; [plan] = design decision. Nothing built yet.
 
 ## 1. Goals
 - Works **standalone** on any of the four devices; RootForge OS is an optional add-on that unlocks one-tap re-root and fleet modules [plan].
@@ -11,7 +11,7 @@ Proposed package id: `com.victorious.recovery` (awaiting Don's yes). Icon: `bran
 |---|---|---|---|
 | Install / update VictorRecovery | Download signed image, verify SHA-256 + signature, then: A-only (Nexus) `dd` to recovery; A/B (7T, Nord) patch the current boot ramdisk and write both slots, saving the old boot first | Yes | [plan]; method [Likely] |
 | Schedule backups | WorkManager job: reboot to recovery with a queued backup list at a set time, only when charging and cool | Yes (reboot recovery + queue write) | [plan] |
-| Download & verify ROMs/kernels | Source list per device (official ROM pages, Don's NetHunter builds); hash and signature check before it can be added to a list | No | [plan] |
+| Download & verify ROMs/kernels | Source list per device (official ROM pages, Victorious's NetHunter builds); hash and signature check before it can be added to a list | No | [plan] |
 | Build flash lists | Drag-and-order editor (ROM → NetHunter kernel → re-inject recovery → root → modules); exports the signed JSON format from DESIGN.md §5 | No to build, yes to queue | [plan] |
 | Reboot to recovery with a list queued | Write list to `/data/victorrecovery/queue/`, then `reboot recovery` | Yes | [plan] |
 | Browse & restore backups | Read `manifest.json` of `.vrb` sets on phone, OTG or the PC/Pi receiver; restore queues a list | Partly | [plan] |
@@ -33,7 +33,7 @@ Proposed package id: `com.victorious.recovery` (awaiting Don's yes). Icon: `bran
 
 ## 5. Build / CI
 - GitHub-hosted Actions runner: Gradle build, lint, unit tests, signed release APK as a draft release [plan].
-- Merge only on green CI and Don's approval [rule].
+- Merge only on green CI and Victorious's approval [rule].
 
 ## 6. Risks
 - Writing recovery into the boot ramdisk from Android on A/B is the riskiest step; always keep the previous boot image and show the exact fastboot command to restore it [Likely].

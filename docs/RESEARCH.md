@@ -58,7 +58,7 @@ Researched 2026-11-17 (ET). Labels: **[Certain]** = read directly from the cited
 - OrangeFox: none. PBRP: none **[Certain]**.
 - Layout: A-only, dedicated recovery partition, no dynamic partitions **[Likely]**. MSM8994, kernel 3.10, known big-core bootloop issue ("BLOD") and heat **[Likely]**.
 
-### 2.4 OnePlus Nord (5G) — `avicii` (to verify with Don's phone)
+### 2.4 OnePlus Nord (5G) — `avicii` (to verify with Victorious's phone)
 - twrp.me lists "OnePlus Nord (avicii)", maintainer rany2, latest **3.7.1_12-0** — https://twrp.me/oneplus/oneplusnord.html, https://dl.twrp.me/avicii/ **[Certain]**.
 - Install path is "Install Recovery Ramdisk" + "Fix Recovery Bootloop" → **recovery in boot** (no recovery partition) **[Certain]** (page text).
 - PBRP **official 4.0**, 2025-10-15, maintainer Sreeshankar K — https://pitchblackrecovery.com/avicii/ **[Certain]**; tree https://github.com/PitchBlackRecoveryProject/android_device_oneplus_avicii-pbrp **[Certain]**.

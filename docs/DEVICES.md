@@ -14,9 +14,9 @@ Labels as in RESEARCH.md. Effort = rough engineer-weeks for a first test build p
 | 4 | OnePlus Nord (5G) | avicii, verify [Likely] | Yes [Likely] | In boot ramdisk [Certain per twrp.me] | Yes [Likely] | sreeshankark avicii-teamwin (2026-02) / PBRP 4.0 tree [Certain they exist] | FBE, current trees maintained [Likely] | USB-net easy [Likely]; Wi-Fi hard [Guessing] | 2-3 wk [Guessing] | Medium [Likely] |
 
 ## 1. OnePlus 7T (hotdogb), first target
-- **Why first:** Don's main device; no maintained TWRP, OrangeFox or PBRP exists for it (TWRP "Unmaintained", OrangeFox unsupported since 2021, no PBRP page) [Certain].
+- **Why first:** Victorious's main device; no maintained TWRP, OrangeFox or PBRP exists for it (TWRP "Unmaintained", OrangeFox unsupported since 2021, no PBRP page) [Certain].
 - **Partitions:** boot_a/_b, dtbo_a/_b, vbmeta_a/_b, super (system/vendor/product/odm logical) [Likely]. Recovery lives in the boot ramdisk, so every ROM/OTA/kernel flash removes it unless re-injected [Likely].
-- **NetHunter constraint:** Don's Kali NetHunter ROM ships a custom kernel in boot and a chroot in /data [Likely]. VictorRecovery must (a) be injected into the NetHunter boot image's ramdisk without replacing the kernel, (b) keep the kernel byte-identical (hash check before/after), (c) never touch /data/local/nhsystem during wipes unless explicitly asked [design requirement]. Exact kernel, ramdisk format and ROM base must be read from Don's phone (getprop, uname -a, dump of boot_a/boot_b) [Certain this is unknown today].
+- **NetHunter constraint:** Victorious's Kali NetHunter ROM ships a custom kernel in boot and a chroot in /data [Likely]. VictorRecovery must (a) be injected into the NetHunter boot image's ramdisk without replacing the kernel, (b) keep the kernel byte-identical (hash check before/after), (c) never touch /data/local/nhsystem during wipes unless explicitly asked [design requirement]. Exact kernel, ramdisk format and ROM base must be read from Victorious's phone (getprop, uname -a, dump of boot_a/boot_b) [Certain this is unknown today].
 - **Decryption:** depends on the ROM base. OOS 11 base: probably fine with the existing tree [Likely]. Android 12-14 custom base: needs keymint/gatekeeper blobs from that ROM's vendor [Likely]; may fail [Guessing].
 - **Rollback:** A/B retry counters usable [Likely].
 - **Wireless:** Wi-Fi in recovery means loading the qca_cld3 module plus firmware from vendor [Guessing]; deferred. USB NCM/RNDIS gadget is the practical path [Likely].
@@ -26,7 +26,7 @@ Labels as in RESEARCH.md. Effort = rough engineer-weeks for a first test build p
 - **Partitions:** classic A-only: boot, recovery, system, userdata, cache [Likely]. Recovery survives ROM flashes [Likely].
 - **Build base:** keep the Android 9 era base (official builds are `_9-0`) [Certain]; trying twrp-12.1 on a 3.10 kernel is a separate experiment [Guessing].
 - **Decryption:** FDE via qseecom/keymaster blobs [Likely].
-- **Heat:** both units run hot (per Don). Heat guard and low-CPU mode (cap big cores, dim screen, pause compression at a set temperature) matter most here [Likely].
+- **Heat:** both units run hot (per Victorious). Heat guard and low-CPU mode (cap big cores, dim screen, pause compression at a set temperature) matter most here [Likely].
 - **Rollback:** no slots; use a boot-attempt counter plus auto-restore of the saved boot image from recovery [Guessing, needs a design test].
 - **Two units:** the spare shamu is the test mule; the daily one only after the mule passes [recommendation].
 

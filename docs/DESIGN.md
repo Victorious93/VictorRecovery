@@ -72,7 +72,7 @@ Automatic actions:
 - USB: adb, sideload, shell, MTP, backup pull, inherited from TWRP [Likely].
 - USB-net (NCM/RNDIS gadget) for fast backup streams to PC/Pi [Likely].
 - Wireless (optional, **off by default**): only after USB pairing that exchanges ed25519 keys, confirmed with a 6-digit PIN or QR code shown in recovery; mutual auth each session; auto-off after a timeout [plan].
-- droidcommand-AI/VictorSuite use the same authenticated API; destructive actions still need on-screen confirmation unless Don enables a trusted mode [plan].
+- droidcommand-AI/VictorSuite use the same authenticated API; destructive actions still need on-screen confirmation unless Victorious enables a trusted mode [plan].
 
 ## 10. Security
 - **One fixed signing key per artifact:** recovery images, companion APK, flash-list/manifest signing, release checksums; each separate and stable [rule].
@@ -81,8 +81,8 @@ Automatic actions:
 
 ## 11. Build plan (GitHub Actions)
 - Recovery trees need roughly 45 GB+ of disk [Likely; OrangeFox wiki says 45 GB for fox_12.1], which is tight on GitHub-hosted runners [Likely]. Recommended: a self-hosted runner for recovery builds, GitHub-hosted runners for the companion app [plan].
-- Per-device workflow: sync manifest → apply patches → build → sign → SHA-256 + signature → upload as a **draft** release (published only after Don approves) [plan].
-- CI gates: build OK, image-size limit per device, flash-list schema lint, host unit tests for `vrd` and the backup engine [plan]. Merge only on green CI and Don's approval [rule].
+- Per-device workflow: sync manifest → apply patches → build → sign → SHA-256 + signature → upload as a **draft** release (published only after Victorious approves) [plan].
+- CI gates: build OK, image-size limit per device, flash-list schema lint, host unit tests for `vrd` and the backup engine [plan]. Merge only on green CI and Victorious's approval [rule].
 - Release template has a manual "tested on device" checkbox; without it the release is labelled untested [rule].
 
 ## 12. Licensing and credits
@@ -91,4 +91,4 @@ Automatic actions:
 - Kernels are GPL-2.0: publish the exact source used for any kernel we ship [rule].
 - BusyBox 1.36.1 (GPL-2.0-only): ship the source tarball, `.config`, NDK version and build script with each release [rule]. No ObsidianBox code or binaries [rule].
 - No OrangeFox/PBRP code is planned; if any is ever used, follow its licence and credit it [plan].
-- Our new code: Apache-2.0 to match TWRP (recommended; open question for Don).
+- Our new code: Apache-2.0 to match TWRP (recommended; open question for Victorious).
