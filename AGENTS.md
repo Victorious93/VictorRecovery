@@ -15,7 +15,11 @@ Shared fleet standard: [victorious-fleet CLAUDE.md](https://github.com/Victoriou
 
 Concrete work an agent can pick up. Re-check the default branch, open pull requests, and these sources before starting, because another agent may already be on the item.
 
-- No open issue is filed. Read `README.md` and the open pull requests, then pick the next unfinished item recorded there and name it in your pull request.
+- 0. Prep: Victorious says yes to the repos. Confirm the 7T ROM base, NetHunter kernel and boot image (`getprop`, `uname -a`, dump boot_a/boot_b to a PC). Confirm the Nord codename. Set up a self-hosted build runner and signing keys kept offline. (from `PLAN.md`)
+- 1. Baseline 7T: TWRP parity on hotdogb: touch UI, flashing, backup/restore, FBE decryption, file manager, terminal, adb sideload, fastbootd. Neon/AMOLED theme. BusyBox 1.36.1. Safe-flash checks, automatic boot backup, A/B rollback. Recovery re-inject. NetHu... (from `PLAN.md`)
+- 2. Workflow: Flash lists and dry run, NetHunter mode (keep kernel and chroot through ROM updates), RootForge OS re-root (Magisk/KernelSU/APatch) and fleet modules, `.vrb` backups (zstd, SHA-256, incremental, optional encryption), USB-net backups to PC/Pi. C... (from `PLAN.md`)
+- 3. Nexus: shamu (spare unit first, then daily unit), then angler. Android 9 era base, FDE decryption, heat guard, A-only boot counter and restore. (from `PLAN.md`)
+- 4. Rescue + extras: SELinux and permission repair, per-app wipe, app freeze (packages.xml / ABX), bootloop fix without wipe, EDL-Commander handoff, charge guard, built-in manual, optional wireless PC mode (paired over USB first, off by default) on 7T, plus... (from `PLAN.md`)
 
 ## Fleet rules for coding agents
 
